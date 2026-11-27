@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keshri Fast Food</title>
+  <style>
+    :root {
+      --primary: #d91e2a;
+      --primary-dark: #a8121c;
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #18191f;
+      --muted: #666c7a;
+      --border: #e5e7eb;
+      --success: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 105px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .owner-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 14px auto;
+      padding: 0 14px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 5px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      gap: 6px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-chip.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .menu-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .item-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+    }
+
+    .veg {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .nonveg {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .item-name {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .item-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .item-price {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-top: 6px;
+      color: var(--primary-dark);
+    }
+
+    .add-btn {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      min-width: 84px;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .qty-box button {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .qr-box {
+      text-align: center;
+      background: #fafafa;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    .qr-box img {
+      max-width: 190px;
+      width: 100%;
+      border-radius: 8px;
+      margin: 8px auto;
+      display: block;
+    }
+
+    .upi-code {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .small-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-btn {
+      background: var(--success);
+      color: #fff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--text);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 25;
+      box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div>
+        <div class="brand-title">KESHRI FAST FOOD</div>
+        <div class="brand-sub">केसरी फास्ट फूड • Fresh & Hot</div>
+      </div>
+      <button class="owner-btn" type="button" onclick="openOwnerModal()">Dukaan daar</button>
+    </div>
+    <div class="status-row">
+      <span class="pill">● OPEN</span>
+      <span class="pill">★ 4.6 (250+)</span>
+      <span class="pill">15-20 min</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Order Mode Switch -->
+    <div class="mode-switch">
+      <button id="btnPickup" class="mode-btn active" type="button" onclick="setOrderMode('pickup')">
+        Self-Pickup (₹0)
+      </button>
+      <button id="btnDelivery" class="mode-btn" type="button" onclick="setOrderMode('delivery')">
+        Home Delivery (₹20 / ₹50)
+      </button>
+    </div>
+
+    <!-- Search & Category Filters -->
+    <input
+      id="searchInput"
+      class="search-box"
+      type="text"
+      placeholder="Roll, momos, chowmein search karein..."
+      oninput="renderMenu()"
+    />
+
+    <div class="filters">
+      <button class="filter-chip active" type="button" data-cat="All" onclick="setCategory('All', this)">All</button>
+      <button class="filter-chip" type="button" data-cat="Veg" onclick="setCategory('Veg', this)">Veg</button>
+      <button class="filter-chip" type="button" data-cat="Non-Veg" onclick="setCategory('Non-Veg', this)">Non-Veg</button>
+      <button class="filter-chip" type="button" data-cat="Rolls" onclick="setCategory('Rolls', this)">Rolls</button>
+    </div>
+
+    <!-- Menu List -->
+    <div id="menuList"></div>
+
+    <!-- Customer & Delivery Details -->
+    <div class="card">
+      <h3>Customer & Order Details</h3>
+      <div class="field">
+        <label for="custName">Aapka Naam</label>
+        <input id="custName" type="text" placeholder="Naam likhein" />
+      </div>
+      <div class="field">
+        <label for="custPhone">Mobile / WhatsApp Number</label>
+        <input id="custPhone" type="tel" placeholder="10-digit number" />
+      </div>
+
+      <div id="deliveryFields" class="hidden">
+        <div class="field">
+          <label for="deliveryTier">Delivery Zone / Charge</label>
+          <select id="deliveryTier" onchange="updateSummary()">
+            <option value="20">Nearby Area — ₹20</option>
+            <option value="50">Farther Area — ₹50</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="custAddress">Delivery Address</label>
+          <input id="custAddress" type="text" placeholder="Ghar ka pata / landmark likhein" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="paymentMethod">Payment Mode</label>
+        <select id="paymentMethod" onchange="toggleQrBox()">
+          <option value="UPI / QR Code">UPI / QR Code</option>
+          <option value="Cash on Pickup / Delivery">Cash on Pickup / Delivery</option>
+        </select>
+      </div>
+
+      <div id="qrSection" class="qr-box">
+        <div style="font-weight: 700; font-size: 0.9rem;">Scan ya UPI ID se Pay Karein</div>
+        <img id="qrImg" src="" alt="Payment QR Code" class="hidden" />
+        <div class="upi-code" style="margin-top: 6px;">UPI ID: <span id="upiDisplay">Q005934565@ybl</span></div>
+        <div class="btn-row">
+          <button class="small-btn" type="button" onclick="copyUpi()">Copy UPI ID</button>
+          <a id="upiAppLink" class="small-btn" style="text-decoration:none; color:#18191f;" href="#">Pay via UPI App</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bill Summary & WhatsApp Order -->
+    <div class="card">
+      <h3>Bill Summary</h3>
+      <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+        <span>Items Total</span>
+        <strong id="itemsTotal">₹0</strong>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+        <span>Delivery Charge</span>
+        <strong id="deliveryCharge">₹0</strong>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:1.05rem; border-top:1px solid var(--border); padding-top:8px; margin-bottom:12px;">
+        <strong>Grand Total</strong>
+        <strong id="grandTotal">₹0</strong>
+      </div>
+      <button class="primary-btn" type="button" onclick="sendOrderOnWhatsApp()">
+        Order on WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom Sticky Bar -->
+  <div class="bottom-bar">
+    <div>
+      <div id="barCount" style="font-size:0.82rem; opacity:0.88;">0 items</div>
+      <div id="barTotal" style="font-size:1rem; font-weight:800;">₹0</div>
+    </div>
+    <button class="small-btn" type="button" style="background:var(--primary); color:#fff; border:none; padding:9px 14px;" onclick="scrollToSummary()">
+      Checkout
+    </button>
+  </div>
+
+  <!-- Owner PIN & Settings Modal -->
+  <div id="ownerModal" class="modal-backdrop">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>Dukaan daar Panel</h3>
+        <button class="small-btn" type="button" onclick="closeOwnerModal()">Close</button>
+      </div>
+
+      <div id="pinStep">
+        <div class="field">
+          <label for="ownerPinInput">Owner PIN (2026)</label>
+          <input id="ownerPinInput" type="password" maxlength="6" placeholder="PIN daalein" />
+        </div>
+        <button class="primary-btn" type="button" onclick="verifyOwnerPin()">Unlock Panel</button>
+      </div>
+
+      <div id="ownerControls" class="hidden">
+        <div class="field">
+          <label for="cfgWhatsapp">WhatsApp Number (with 91)</label>
+          <input id="cfgWhatsapp" type="text" />
+        </div>
+        <div class="field">
+          <label for="cfgUpi">UPI ID</label>
+          <input id="cfgUpi" type="text" />
+        </div>
+        <div class="field">
+          <label for="cfgQrUrl">QR Image Filename / URL (optional)</label>
+          <input id="cfgQrUrl" type="text" placeholder="e.g. qr.jpg" />
+        </div>
+        <button class="primary-btn" type="button" onclick="saveOwnerConfig()">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Apna asli WhatsApp number (91 ke saath) yahan zaroor dalein
+    const DEFAULT_WHATSAPP = "919641250964";
+    const DEFAULT_UPI = "Q005934565@ybl";
+    const DEFAULT_QR_IMAGE = ""; // Agar aapne repo mein qr.jpg ya qr.png upload kiya hai to yahan likhein
+    const OWNER_PIN = "7327";
+
+    const MENU_ITEMS = [
+      { id: 1, name: "Paneer Roll", hindi: "पनीर रोल", price: 60, type: "Veg", cat: "Rolls", desc: "Masala paneer & crispy paratha" },
+      { id: 2, name: "Egg Roll", hindi: "एग रोल", price: 50, type: "Non-Veg", cat: "Rolls", desc: "Classic single egg roll" },
+      { id: 3, name: "Double Egg Roll", hindi: "डबल एग रोल", price: 60, type: "Non-Veg", cat: "Rolls", desc: "Double egg roll" },
+      { id: 4, name: "Chilli Chicken Roll", hindi: "चिली चिकन रोल", price: 80, type: "Non-Veg", cat: "Rolls", desc: "Spicy chilli chicken roll" },
+      { id: 5, name: "Egg Chilli Chicken Roll", hindi: "एग चिली चिकन रोल", price: 90, type: "Non-Veg", cat: "Rolls", desc: "Egg + chilli chicken roll" }
+    ];
+
+    const state = {
+      mode: "pickup",
+      category: "All",
+      cart: {},
+      whatsapp: localStorage.getItem("kff_wa") || DEFAULT_WHATSAPP,
+      upi: localStorage.getItem("kff_upi") || DEFAULT_UPI,
+      qrImg: localStorage.getItem("kff_qr") || DEFAULT_QR_IMAGE
+    };
+
+    function setOrderMode(mode) {
+      state.mode = mode;
+      document.getElementById("btnPickup").classList.toggle("active", mode === "pickup");
+      document.getElementById("btnDelivery").classList.toggle("active", mode === "delivery");
+      document.getElementById("deliveryFields").classList.toggle("hidden", mode !== "delivery");
+      updateSummary();
+    }
+
+    function setCategory(cat, el) {
+      state.category = cat;
+      document.querySelectorAll(".filter-chip").forEach(btn => btn.classList.remove("active"));
+      el.classList.add("active");
+      renderMenu();
+    }
+
+    function changeQty(id, delta) {
+      const next = (state.cart[id] || 0) + delta;
+      if (next <= 0) {
+        delete state.cart[id];
+      } else {
+        state.cart[id] = next;
+      }
+      renderMenu();
+      updateSummary();
+    }
+
+    function renderMenu() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const list = document.getElementById("menuList");
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchesCat = state.category === "All" || item.type === state.category || item.cat === state.category;
+        const matchesQuery = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.hindi.includes(q) ||
+          item.desc.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      list.innerHTML = filtered.map(item => {
+        const qty = state.cart[item.id] || 0;
+        const badgeClass = item.type === "Veg" ? "veg" : "nonveg";
+        const actionHtml = qty === 0
+          ? `<button class="add-btn" type="button" onclick="changeQty(${item.id}, 1)">ADD +</button>`
+          : `<div class="qty-box">
+               <button type="button" onclick="changeQty(${item.id}, -1)">-</button>
+               <span>${qty}</span>
+               <button type="button" onclick="changeQty(${item.id}, 1)">+</button>
+             </div>`;
+
+        return `
+          <div class="menu-item">
+            <div>
+              <span class="item-tag ${badgeClass}">${item.type}</span>
+              <div class="item-name">${item.name} <span style="font-weight:500; color:#666c7a;">(${item.hindi})</span></div>
+              <div class="item-sub">${item.desc}</div>
+              <div class="item-price">₹${item.price}</div>
+            </div>
+            ${actionHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleQrBox() {
+      const mode = document.getElementById("paymentMethod").value;
+      document.getElementById("qrSection").classList.toggle("hidden", mode !== "UPI / QR Code");
+      updateSummary();
+    }
+
+    function updateSummary() {
+      let itemsTotal = 0;
+      let count = 0;
+
+      for (const [id, qty] of Object.entries(state.cart)) {
+        const item = MENU_ITEMS.find(m => m.id === Number(id));
+        if (item) {
+          itemsTotal += item.price * qty;
+          count += qty;
+        }
+      }
+
+      const deliveryCharge = (state.mode === "delivery" && count > 0)
+        ? Number(document.getElementById("deliveryTier").value)
+        : 0;
+
+      const grandTotal = itemsTotal + deliveryCharge;
+
+      document.getElementById("itemsTotal").textContent = `₹${itemsTotal}`;
+      document.getElementById("deliveryCharge").textContent = `₹${deliveryCharge}`;
+      document.getElementById("grandTotal").textContent = `₹${grandTotal}`;
+      document.getElementById("barCount").textContent = `${count} item${count === 1 ? "" : "s"}`;
+      document.getElementById("barTotal").textContent = `₹${grandTotal}`;
+      document.getElementById("upiDisplay").textContent = state.upi;
+
+      const qrImgEl = document.getElementById("qrImg");
+      if (state.qrImg) {
+        qrImgEl.src = state.qrImg;
+        qrImgEl.classList.remove("hidden");
+      } else {
+        qrImgEl.classList.add("hidden");
+      }
+
+      const upiLink = document.getElementById("upiAppLink");
+      const payee = encodeURIComponent("Keshri Fast Food");
+      const amt = grandTotal > 0 ? `&am=${grandTotal}` : "";
+      upiLink.href = `upi://pay?pa=${encodeURIComponent(state.upi)}&pn=${payee}${amt}&cu=INR`;
+    }
+
+    function copyUpi() {
+      navigator.clipboard?.writeText(state.upi);
+      alert(`UPI ID copied: ${state.upi}`);
+    }
+
+    function scrollToSummary() {
+      document.getElementById("grandTotal").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function sendOrderOnWhatsApp() {
+      const entries = Object.entries(state.cart);
+      if (entries.length === 0) {
+        alert("Pehle menu se kam se kam 1 item add karein.");
+        return;
+      }
+
+      const name = document.getElementById("custName").value.trim() || "Customer";
+      const phone = document.getElementById("custPhone").value.trim() || "Not provided";
+      const address = document.getElementById("custAddress").value.trim();
+      const payment = document.getElementById("paymentMethod").value;
+
+      if (state.mode === "delivery" && !address) {
+        alert("Home Delivery ke liye delivery address likhein.");
+        return;
+      }
+
+      let itemsTotal = 0;
+      const lines = entries.map(([id, qty]) => {
+        const item = MENU_ITEMS.find(m => m.id === Number(id));
+        const sub = item.price * qty;
+        itemsTotal += sub;
+        return `• ${item.name} x ${qty} = ₹${sub}`;
+      });
+
+      const deliveryCharge = state.mode === "delivery"
+        ? Number(document.getElementById("deliveryTier").value)
+        : 0;
+      const grandTotal = itemsTotal + deliveryCharge;
+
+      const msgLines = [
+        "*New Order - Keshri Fast Food*",
+        `Mode: ${state.mode === "delivery" ? "Home Delivery" : "Self-Pickup"}`,
+        `Customer: ${name} (${phone})`,
+        ...(state.mode === "delivery" ? [`Address: ${address}`] : []),
+        "",
+        "*Items:*",
+        ...lines,
+        "",
+        `Items Total: ₹${itemsTotal}`,
+        `Delivery Charge: ₹${deliveryCharge}`,
+        `*Grand Total: ₹${grandTotal}*`,
+        `Payment: ${payment}`,
+        ...(payment === "UPI / QR Code" ? [`UPI ID: ${state.upi}`] : [])
+      ];
+
+      const cleanNumber = state.whatsapp.replace(/\D/g, "");
+      const url = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(msgLines.join("\n"))}`;
+      window.open(url, "_blank");
+    }
+
+    function openOwnerModal() {
+      document.getElementById("ownerModal").classList.add("open");
+      document.getElementById("pinStep").classList.remove("hidden");
+      document.getElementById("ownerControls").classList.add("hidden");
+      document.getElementById("ownerPinInput").value = "";
+    }
+
+    function closeOwnerModal() {
+      document.getElementById("ownerModal").classList.remove("open");
+    }
+
+    function verifyOwnerPin() {
+      const pin = document.getElementById("ownerPinInput").value.trim();
+      if (pin !== OWNER_PIN) {
+        alert("Galat PIN!");
+        return;
+      }
+      document.getElementById("pinStep").classList.add("hidden");
+      document.getElementById("ownerControls").classList.remove("hidden");
+      document.getElementById("cfgWhatsapp").value = state.whatsapp;
+      document.getElementById("cfgUpi").value = state.upi;
+      document.getElementById("cfgQrUrl").value = state.qrImg;
+    }
+
+    function saveOwnerConfig() {
+      const wa = document.getElementById("cfgWhatsapp").value.trim().replace(/\D/g, "");
+      const upi = document.getElementById("cfgUpi").value.trim();
+      const qr = document.getElementById("cfgQrUrl").value.trim();
+
+      if (wa.length < 10) {
+        alert("Sahi WhatsApp number (91 ke saath) daalein.");
+        return;
+      }
+
+      state.whatsapp = wa;
+      state.upi = upi || DEFAULT_UPI;
+      state.qrImg = qr;
+
+      localStorage.setItem("kff_wa", state.whatsapp);
+      localStorage.setItem("kff_upi", state.upi);
+      localStorage.setItem("kff_qr", state.qrImg);
+
+      updateSummary();
+      closeOwnerModal();
+      alert("Settings save ho gayi hain.");
+    }
+
+    renderMenu();
+    updateSummary();
+  </script>
+</body>
+</html>
